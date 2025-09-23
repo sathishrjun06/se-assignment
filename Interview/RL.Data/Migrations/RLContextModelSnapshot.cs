@@ -55,6 +55,32 @@ namespace RL.Data.Migrations
                     b.ToTable("PlanProcedures");
                 });
 
+            modelBuilder.Entity("RL.Data.DataModels.PlanProcedureUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PlanId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProcedureId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanId");
+
+                    b.HasIndex("ProcedureId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PlanProcedureUsers");
+                });
+
             modelBuilder.Entity("RL.Data.DataModels.Procedure", b =>
                 {
                     b.Property<int>("ProcedureId")
@@ -844,6 +870,33 @@ namespace RL.Data.Migrations
                     b.Navigation("Plan");
 
                     b.Navigation("Procedure");
+                });
+
+            modelBuilder.Entity("RL.Data.DataModels.PlanProcedureUser", b =>
+                {
+                    b.HasOne("RL.Data.DataModels.Plan", "Plan")
+                        .WithMany()
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RL.Data.DataModels.Procedure", "Procedure")
+                        .WithMany()
+                        .HasForeignKey("ProcedureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RL.Data.DataModels.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Plan");
+
+                    b.Navigation("Procedure");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RL.Data.DataModels.Plan", b =>

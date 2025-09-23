@@ -65,3 +65,36 @@ export const getUsers = async () => {
 
     return await response.json();
 };
+
+
+// POST selected user IDs to backend for a specific plan and procedure
+export const postSelectedUserIds = async (planId, procedureId, userIds) => {
+    const url = `${api_url}/PlanProcedure/assign-users`;
+    const command = { planId, procedureId, userIds };
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(command),
+    });
+
+    if (!response.ok) throw new Error("Failed to assign users to plan procedure");
+
+    return true;
+};
+
+// Get assigned users for a specific plan and procedure
+export const getPlanDetails = async (planId, procedureId) => {
+    const url = `${api_url}/PlanProcedure/plan-details?planId=${planId}&procedureId=${procedureId}`;
+    const response = await fetch(url, {
+        method: "GET",
+        headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+        },
+    });
+    if (!response.ok) throw new Error("Failed to get plan details");
+    return await response.json();
+};
